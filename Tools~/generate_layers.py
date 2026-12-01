@@ -26,7 +26,15 @@ def read(name: str) -> str:
 
 
 def fill(template: str, count: int) -> str:
-    return "".join(template.replace("{N}", ordinal(FIRST + i)) for i in range(count))
+    out = ""
+    for i in range(count):
+        o = ordinal(FIRST + i)
+        out += template.replace("{NU}", o.upper()).replace("{N}", o)
+    return out
+
+
+def names(prefix: str, count: int) -> str:
+    return " ".join(f"{prefix}{ordinal(FIRST + i).upper()}" for i in range(count))
 
 
 def macro(name: str, body: str) -> str:
@@ -46,8 +54,9 @@ def generate(count: int) -> None:
     hlsl = header + f"#define LTE_LAYER_COUNT {count}\n\n"
     hlsl += macro("LTE_PROPERTIES", fill(read("LayerVariables.txt"), count))
     hlsl += macro("LTE_TEXTURES", fill(read("LayerTextures.txt"), count))
-    hlsl += macro("LTE_GENERATED_PRE", fill(read("LayerPre.txt"), count))
-    hlsl += macro("LTE_GENERATED_POST", fill(read("LayerPost.txt"), count))
+    hlsl += fill(read("LayerSwitch.txt"), count)
+    hlsl += "#define LTE_GENERATED_PRE  " + names("LTE_PRE_", count) + "\n"
+    hlsl += "#define LTE_GENERATED_POST " + names("LTE_POST_", count) + "\n"
     (SHADERS / "lte_generated.hlsl").write_text(hlsl, encoding="utf-8", newline="\n")
 
     props = fill(read("LayerProperties.txt"), count)

@@ -62,9 +62,20 @@ namespace lilToon
         private static string Fill(string template, int count)
         {
             var sb = new StringBuilder();
-            for(int i = 0; i < count; i++) sb.Append(template.Replace("{N}", Ordinal(FirstLayer + i)));
+            for(int i = 0; i < count; i++)
+            {
+                string o = Ordinal(FirstLayer + i);
+                sb.Append(template.Replace("{NU}", o.ToUpperInvariant()).Replace("{N}", o));
+            }
             return sb.ToString();
         }
+
+        private static string Names(string prefix, int count)
+        {
+            return string.Join(" ", Enumerable.Range(0, count).Select(i => prefix + Ordinal(FirstLayer + i).ToUpperInvariant()));
+        }
+
+        public static string KeywordName(string ordinal) { return "LTE_LAYER_" + ordinal.ToUpperInvariant(); }
 
         private static string Macro(string name, string body)
         {
@@ -89,8 +100,9 @@ namespace lilToon
             hlsl.Append("#define LTE_LAYER_COUNT ").Append(count).Append("\n\n");
             hlsl.Append(Macro("LTE_PROPERTIES",     Fill(Read(root, "LayerVariables.txt"), count)));
             hlsl.Append(Macro("LTE_TEXTURES",       Fill(Read(root, "LayerTextures.txt"), count)));
-            hlsl.Append(Macro("LTE_GENERATED_PRE",  Fill(Read(root, "LayerPre.txt"), count)));
-            hlsl.Append(Macro("LTE_GENERATED_POST", Fill(Read(root, "LayerPost.txt"), count)));
+            hlsl.Append(Fill(Read(root, "LayerSwitch.txt"), count));
+            hlsl.Append("#define LTE_GENERATED_PRE  ").Append(Names("LTE_PRE_", count)).Append("\n");
+            hlsl.Append("#define LTE_GENERATED_POST ").Append(Names("LTE_POST_", count)).Append("\n");
 
             var utf8 = new UTF8Encoding(false);
             File.WriteAllText(Path.Combine(root, "Shaders", "lte_generated.hlsl"), hlsl.ToString(), utf8);

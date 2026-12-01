@@ -177,23 +177,85 @@
     TEXTURE2D(_Main11thTex); \
     TEXTURE2D(_Main11thBlendMask); \
 
-#define LTE_GENERATED_PRE \
-    float4 lteCol4th = lteGetLayer(fd, _UseMain4thTex, _Color4th, _Main4thTex, _Main4thTex_ST, _Main4thTex_ScrollRotate, _Main4thTexAngle, _Main4thTex_UVMode, _Main4thTex_Cull, _Main4thTexIsDecal, _Main4thTexIsLeftOnly, _Main4thTexIsRightOnly, _Main4thTexShouldCopy, _Main4thTexShouldFlipMirror, _Main4thTexShouldFlipCopy, _Main4thTexIsMSDF, _Main4thTexDecalAnimation, _Main4thTexDecalSubParam, _Main4thBlendMask, _Main4thTexBlendMode, _Main4thEnableLighting, _Main4thDistanceFade); \
-    float4 lteCol5th = lteGetLayer(fd, _UseMain5thTex, _Color5th, _Main5thTex, _Main5thTex_ST, _Main5thTex_ScrollRotate, _Main5thTexAngle, _Main5thTex_UVMode, _Main5thTex_Cull, _Main5thTexIsDecal, _Main5thTexIsLeftOnly, _Main5thTexIsRightOnly, _Main5thTexShouldCopy, _Main5thTexShouldFlipMirror, _Main5thTexShouldFlipCopy, _Main5thTexIsMSDF, _Main5thTexDecalAnimation, _Main5thTexDecalSubParam, _Main5thBlendMask, _Main5thTexBlendMode, _Main5thEnableLighting, _Main5thDistanceFade); \
-    float4 lteCol6th = lteGetLayer(fd, _UseMain6thTex, _Color6th, _Main6thTex, _Main6thTex_ST, _Main6thTex_ScrollRotate, _Main6thTexAngle, _Main6thTex_UVMode, _Main6thTex_Cull, _Main6thTexIsDecal, _Main6thTexIsLeftOnly, _Main6thTexIsRightOnly, _Main6thTexShouldCopy, _Main6thTexShouldFlipMirror, _Main6thTexShouldFlipCopy, _Main6thTexIsMSDF, _Main6thTexDecalAnimation, _Main6thTexDecalSubParam, _Main6thBlendMask, _Main6thTexBlendMode, _Main6thEnableLighting, _Main6thDistanceFade); \
-    float4 lteCol7th = lteGetLayer(fd, _UseMain7thTex, _Color7th, _Main7thTex, _Main7thTex_ST, _Main7thTex_ScrollRotate, _Main7thTexAngle, _Main7thTex_UVMode, _Main7thTex_Cull, _Main7thTexIsDecal, _Main7thTexIsLeftOnly, _Main7thTexIsRightOnly, _Main7thTexShouldCopy, _Main7thTexShouldFlipMirror, _Main7thTexShouldFlipCopy, _Main7thTexIsMSDF, _Main7thTexDecalAnimation, _Main7thTexDecalSubParam, _Main7thBlendMask, _Main7thTexBlendMode, _Main7thEnableLighting, _Main7thDistanceFade); \
-    float4 lteCol8th = lteGetLayer(fd, _UseMain8thTex, _Color8th, _Main8thTex, _Main8thTex_ST, _Main8thTex_ScrollRotate, _Main8thTexAngle, _Main8thTex_UVMode, _Main8thTex_Cull, _Main8thTexIsDecal, _Main8thTexIsLeftOnly, _Main8thTexIsRightOnly, _Main8thTexShouldCopy, _Main8thTexShouldFlipMirror, _Main8thTexShouldFlipCopy, _Main8thTexIsMSDF, _Main8thTexDecalAnimation, _Main8thTexDecalSubParam, _Main8thBlendMask, _Main8thTexBlendMode, _Main8thEnableLighting, _Main8thDistanceFade); \
-    float4 lteCol9th = lteGetLayer(fd, _UseMain9thTex, _Color9th, _Main9thTex, _Main9thTex_ST, _Main9thTex_ScrollRotate, _Main9thTexAngle, _Main9thTex_UVMode, _Main9thTex_Cull, _Main9thTexIsDecal, _Main9thTexIsLeftOnly, _Main9thTexIsRightOnly, _Main9thTexShouldCopy, _Main9thTexShouldFlipMirror, _Main9thTexShouldFlipCopy, _Main9thTexIsMSDF, _Main9thTexDecalAnimation, _Main9thTexDecalSubParam, _Main9thBlendMask, _Main9thTexBlendMode, _Main9thEnableLighting, _Main9thDistanceFade); \
-    float4 lteCol10th = lteGetLayer(fd, _UseMain10thTex, _Color10th, _Main10thTex, _Main10thTex_ST, _Main10thTex_ScrollRotate, _Main10thTexAngle, _Main10thTex_UVMode, _Main10thTex_Cull, _Main10thTexIsDecal, _Main10thTexIsLeftOnly, _Main10thTexIsRightOnly, _Main10thTexShouldCopy, _Main10thTexShouldFlipMirror, _Main10thTexShouldFlipCopy, _Main10thTexIsMSDF, _Main10thTexDecalAnimation, _Main10thTexDecalSubParam, _Main10thBlendMask, _Main10thTexBlendMode, _Main10thEnableLighting, _Main10thDistanceFade); \
-    float4 lteCol11th = lteGetLayer(fd, _UseMain11thTex, _Color11th, _Main11thTex, _Main11thTex_ST, _Main11thTex_ScrollRotate, _Main11thTexAngle, _Main11thTex_UVMode, _Main11thTex_Cull, _Main11thTexIsDecal, _Main11thTexIsLeftOnly, _Main11thTexIsRightOnly, _Main11thTexShouldCopy, _Main11thTexShouldFlipMirror, _Main11thTexShouldFlipCopy, _Main11thTexIsMSDF, _Main11thTexDecalAnimation, _Main11thTexDecalSubParam, _Main11thBlendMask, _Main11thTexBlendMode, _Main11thEnableLighting, _Main11thDistanceFade); \
+// Main Color 4th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_4TH
+#if defined(LTE_LAYER_4TH)
+    #define LTE_PRE_4TH  float4 lteCol4th = lteGetLayer(fd, _UseMain4thTex, _Color4th, _Main4thTex, _Main4thTex_ST, _Main4thTex_ScrollRotate, _Main4thTexAngle, _Main4thTex_UVMode, _Main4thTex_Cull, _Main4thTexIsDecal, _Main4thTexIsLeftOnly, _Main4thTexIsRightOnly, _Main4thTexShouldCopy, _Main4thTexShouldFlipMirror, _Main4thTexShouldFlipCopy, _Main4thTexIsMSDF, _Main4thTexDecalAnimation, _Main4thTexDecalSubParam, _Main4thBlendMask, _Main4thTexBlendMode, _Main4thEnableLighting, _Main4thDistanceFade);
+    #define LTE_POST_4TH lteApplyLayerUnlit(fd, lteCol4th, _Main4thTexBlendMode, _Main4thEnableLighting);
+#else
+    #define LTE_PRE_4TH
+    #define LTE_POST_4TH
+#endif
 
-#define LTE_GENERATED_POST \
-    lteApplyLayerUnlit(fd, lteCol4th, _Main4thTexBlendMode, _Main4thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol5th, _Main5thTexBlendMode, _Main5thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol6th, _Main6thTexBlendMode, _Main6thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol7th, _Main7thTexBlendMode, _Main7thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol8th, _Main8thTexBlendMode, _Main8thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol9th, _Main9thTexBlendMode, _Main9thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol10th, _Main10thTexBlendMode, _Main10thEnableLighting); \
-    lteApplyLayerUnlit(fd, lteCol11th, _Main11thTexBlendMode, _Main11thEnableLighting); \
+// Main Color 5th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_5TH
+#if defined(LTE_LAYER_5TH)
+    #define LTE_PRE_5TH  float4 lteCol5th = lteGetLayer(fd, _UseMain5thTex, _Color5th, _Main5thTex, _Main5thTex_ST, _Main5thTex_ScrollRotate, _Main5thTexAngle, _Main5thTex_UVMode, _Main5thTex_Cull, _Main5thTexIsDecal, _Main5thTexIsLeftOnly, _Main5thTexIsRightOnly, _Main5thTexShouldCopy, _Main5thTexShouldFlipMirror, _Main5thTexShouldFlipCopy, _Main5thTexIsMSDF, _Main5thTexDecalAnimation, _Main5thTexDecalSubParam, _Main5thBlendMask, _Main5thTexBlendMode, _Main5thEnableLighting, _Main5thDistanceFade);
+    #define LTE_POST_5TH lteApplyLayerUnlit(fd, lteCol5th, _Main5thTexBlendMode, _Main5thEnableLighting);
+#else
+    #define LTE_PRE_5TH
+    #define LTE_POST_5TH
+#endif
 
+// Main Color 6th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_6TH
+#if defined(LTE_LAYER_6TH)
+    #define LTE_PRE_6TH  float4 lteCol6th = lteGetLayer(fd, _UseMain6thTex, _Color6th, _Main6thTex, _Main6thTex_ST, _Main6thTex_ScrollRotate, _Main6thTexAngle, _Main6thTex_UVMode, _Main6thTex_Cull, _Main6thTexIsDecal, _Main6thTexIsLeftOnly, _Main6thTexIsRightOnly, _Main6thTexShouldCopy, _Main6thTexShouldFlipMirror, _Main6thTexShouldFlipCopy, _Main6thTexIsMSDF, _Main6thTexDecalAnimation, _Main6thTexDecalSubParam, _Main6thBlendMask, _Main6thTexBlendMode, _Main6thEnableLighting, _Main6thDistanceFade);
+    #define LTE_POST_6TH lteApplyLayerUnlit(fd, lteCol6th, _Main6thTexBlendMode, _Main6thEnableLighting);
+#else
+    #define LTE_PRE_6TH
+    #define LTE_POST_6TH
+#endif
+
+// Main Color 7th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_7TH
+#if defined(LTE_LAYER_7TH)
+    #define LTE_PRE_7TH  float4 lteCol7th = lteGetLayer(fd, _UseMain7thTex, _Color7th, _Main7thTex, _Main7thTex_ST, _Main7thTex_ScrollRotate, _Main7thTexAngle, _Main7thTex_UVMode, _Main7thTex_Cull, _Main7thTexIsDecal, _Main7thTexIsLeftOnly, _Main7thTexIsRightOnly, _Main7thTexShouldCopy, _Main7thTexShouldFlipMirror, _Main7thTexShouldFlipCopy, _Main7thTexIsMSDF, _Main7thTexDecalAnimation, _Main7thTexDecalSubParam, _Main7thBlendMask, _Main7thTexBlendMode, _Main7thEnableLighting, _Main7thDistanceFade);
+    #define LTE_POST_7TH lteApplyLayerUnlit(fd, lteCol7th, _Main7thTexBlendMode, _Main7thEnableLighting);
+#else
+    #define LTE_PRE_7TH
+    #define LTE_POST_7TH
+#endif
+
+// Main Color 8th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_8TH
+#if defined(LTE_LAYER_8TH)
+    #define LTE_PRE_8TH  float4 lteCol8th = lteGetLayer(fd, _UseMain8thTex, _Color8th, _Main8thTex, _Main8thTex_ST, _Main8thTex_ScrollRotate, _Main8thTexAngle, _Main8thTex_UVMode, _Main8thTex_Cull, _Main8thTexIsDecal, _Main8thTexIsLeftOnly, _Main8thTexIsRightOnly, _Main8thTexShouldCopy, _Main8thTexShouldFlipMirror, _Main8thTexShouldFlipCopy, _Main8thTexIsMSDF, _Main8thTexDecalAnimation, _Main8thTexDecalSubParam, _Main8thBlendMask, _Main8thTexBlendMode, _Main8thEnableLighting, _Main8thDistanceFade);
+    #define LTE_POST_8TH lteApplyLayerUnlit(fd, lteCol8th, _Main8thTexBlendMode, _Main8thEnableLighting);
+#else
+    #define LTE_PRE_8TH
+    #define LTE_POST_8TH
+#endif
+
+// Main Color 9th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_9TH
+#if defined(LTE_LAYER_9TH)
+    #define LTE_PRE_9TH  float4 lteCol9th = lteGetLayer(fd, _UseMain9thTex, _Color9th, _Main9thTex, _Main9thTex_ST, _Main9thTex_ScrollRotate, _Main9thTexAngle, _Main9thTex_UVMode, _Main9thTex_Cull, _Main9thTexIsDecal, _Main9thTexIsLeftOnly, _Main9thTexIsRightOnly, _Main9thTexShouldCopy, _Main9thTexShouldFlipMirror, _Main9thTexShouldFlipCopy, _Main9thTexIsMSDF, _Main9thTexDecalAnimation, _Main9thTexDecalSubParam, _Main9thBlendMask, _Main9thTexBlendMode, _Main9thEnableLighting, _Main9thDistanceFade);
+    #define LTE_POST_9TH lteApplyLayerUnlit(fd, lteCol9th, _Main9thTexBlendMode, _Main9thEnableLighting);
+#else
+    #define LTE_PRE_9TH
+    #define LTE_POST_9TH
+#endif
+
+// Main Color 10th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_10TH
+#if defined(LTE_LAYER_10TH)
+    #define LTE_PRE_10TH  float4 lteCol10th = lteGetLayer(fd, _UseMain10thTex, _Color10th, _Main10thTex, _Main10thTex_ST, _Main10thTex_ScrollRotate, _Main10thTexAngle, _Main10thTex_UVMode, _Main10thTex_Cull, _Main10thTexIsDecal, _Main10thTexIsLeftOnly, _Main10thTexIsRightOnly, _Main10thTexShouldCopy, _Main10thTexShouldFlipMirror, _Main10thTexShouldFlipCopy, _Main10thTexIsMSDF, _Main10thTexDecalAnimation, _Main10thTexDecalSubParam, _Main10thBlendMask, _Main10thTexBlendMode, _Main10thEnableLighting, _Main10thDistanceFade);
+    #define LTE_POST_10TH lteApplyLayerUnlit(fd, lteCol10th, _Main10thTexBlendMode, _Main10thEnableLighting);
+#else
+    #define LTE_PRE_10TH
+    #define LTE_POST_10TH
+#endif
+
+// Main Color 11th: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_11TH
+#if defined(LTE_LAYER_11TH)
+    #define LTE_PRE_11TH  float4 lteCol11th = lteGetLayer(fd, _UseMain11thTex, _Color11th, _Main11thTex, _Main11thTex_ST, _Main11thTex_ScrollRotate, _Main11thTexAngle, _Main11thTex_UVMode, _Main11thTex_Cull, _Main11thTexIsDecal, _Main11thTexIsLeftOnly, _Main11thTexIsRightOnly, _Main11thTexShouldCopy, _Main11thTexShouldFlipMirror, _Main11thTexShouldFlipCopy, _Main11thTexIsMSDF, _Main11thTexDecalAnimation, _Main11thTexDecalSubParam, _Main11thBlendMask, _Main11thTexBlendMode, _Main11thEnableLighting, _Main11thDistanceFade);
+    #define LTE_POST_11TH lteApplyLayerUnlit(fd, lteCol11th, _Main11thTexBlendMode, _Main11thEnableLighting);
+#else
+    #define LTE_PRE_11TH
+    #define LTE_POST_11TH
+#endif
+
+#define LTE_GENERATED_PRE  LTE_PRE_4TH LTE_PRE_5TH LTE_PRE_6TH LTE_PRE_7TH LTE_PRE_8TH LTE_PRE_9TH LTE_PRE_10TH LTE_PRE_11TH
+#define LTE_GENERATED_POST LTE_POST_4TH LTE_POST_5TH LTE_POST_6TH LTE_POST_7TH LTE_POST_8TH LTE_POST_9TH LTE_POST_10TH LTE_POST_11TH

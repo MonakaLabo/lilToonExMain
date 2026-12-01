@@ -1,0 +1,10 @@
+// Main Color {N}: compiled only when the material enables it (keeps unused layers out of the texture budget)
+#pragma shader_feature_local_fragment _ LTE_LAYER_{NU}
+#if defined(LTE_LAYER_{NU})
+    #define LTE_PRE_{NU}  float4 lteCol{N} = lteGetLayer(fd, _UseMain{N}Tex, _Color{N}, _Main{N}Tex, _Main{N}Tex_ST, _Main{N}Tex_ScrollRotate, _Main{N}TexAngle, _Main{N}Tex_UVMode, _Main{N}Tex_Cull, _Main{N}TexIsDecal, _Main{N}TexIsLeftOnly, _Main{N}TexIsRightOnly, _Main{N}TexShouldCopy, _Main{N}TexShouldFlipMirror, _Main{N}TexShouldFlipCopy, _Main{N}TexIsMSDF, _Main{N}TexDecalAnimation, _Main{N}TexDecalSubParam, _Main{N}BlendMask, _Main{N}TexBlendMode, _Main{N}EnableLighting, _Main{N}DistanceFade);
+    #define LTE_POST_{NU} lteApplyLayerUnlit(fd, lteCol{N}, _Main{N}TexBlendMode, _Main{N}EnableLighting);
+#else
+    #define LTE_PRE_{NU}
+    #define LTE_POST_{NU}
+#endif
+

@@ -21,6 +21,43 @@ namespace lilToon
         private readonly List<Layer> layers = new List<Layer>();
         private static bool isShowLayers = true;
 
+        public override void OnGUI(MaterialEditor materialEditor, MaterialProperty[] props)
+        {
+            base.OnGUI(materialEditor, props);
+            // lilToon removes every keyword from non-multi materials after each change, so restore ours afterwards
+            foreach(var t in materialEditor.targets)
+            {
+                if(t is Material m) SyncKeywords(m);
+            }
+        }
+
+        /// <summary>
+        /// Enables LTE_LAYER_xxx only for layers whose toggle is on. Disabled layers are compiled out,
+        /// so they cost no texture slots (D3D11 allows 64 textures per shader and lilToon already uses many).
+        /// Note: animating _UseMainXXTex from off to on does not work; animate the color alpha instead.
+        /// </summary>
+        public static void SyncKeywords(Material material)
+        {
+            if(material == null || material.shader == null) return;
+            var shader = material.shader;
+            bool changed = false;
+            for(int n = lilToonExMainLayerGenerator.FirstLayer; ; n++)
+            {
+                string o = lilToonExMainLayerGenerator.Ordinal(n);
+                string prop = "_UseMain" + o + "Tex";
+                if(!material.HasProperty(prop)) break;
+                var keyword = new UnityEngine.Rendering.LocalKeyword(shader, lilToonExMainLayerGenerator.KeywordName(o));
+                if(!keyword.isValid) continue;
+                bool on = material.GetFloat(prop) != 0.0f;
+                if(material.IsKeywordEnabled(keyword) != on)
+                {
+                    material.SetKeyword(keyword, on);
+                    changed = true;
+                }
+            }
+            if(changed) EditorUtility.SetDirty(material);
+        }
+
         protected override void LoadCustomProperties(MaterialProperty[] props, Material material)
         {
             isCustomShader = true;
@@ -59,6 +96,7 @@ namespace lilToon
                     distanceFade     = FindProperty("_Main" + o + "DistanceFade", props),
                 });
             }
+            SyncKeywords(material);
         }
 
         protected override void DrawCustomProperties(Material material)
@@ -172,7 +210,11 @@ namespace lilToon
             var inspector = new lilToonExMainInspector();
             foreach(var obj in Selection.objects)
             {
-                if(obj is Material m) inspector.ConvertMaterialToCustomShader(m);
+                if(obj is Material m)
+                {
+                    inspector.ConvertMaterialToCustomShader(m);
+                    SyncKeywords(m);
+                }
             }
         }
 
