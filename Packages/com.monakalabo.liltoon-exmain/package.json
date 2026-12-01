@@ -1,0 +1,18 @@
+{
+  "name": "com.monakalabo.liltoon-exmain",
+  "displayName": "lilToonExMain",
+  "version": "0.1.0",
+  "unity": "2022.3",
+  "description": "lilToon custom shader that adds Main Color 4th and later layers (default: 4th - 11th), each with its own texture, decal settings, mask and blend mode.",
+  "author": {
+    "name": "MonakaLabo",
+    "url": "https://github.com/MonakaLabo"
+  },
+  "license": "MIT",
+  "licensesUrl": "https://github.com/MonakaLabo/lilToonExMain/blob/main/LICENSE",
+  "url": "",
+  "vpmDependencies": {
+    "jp.lilxyzw.liltoon": ">=2.4.0"
+  },
+  "keywords": ["lilToon", "Shader", "Decal", "VRChat"]
+}

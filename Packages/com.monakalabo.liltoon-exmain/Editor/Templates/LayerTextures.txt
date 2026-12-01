@@ -1,0 +1,2 @@
+    TEXTURE2D(_Main{N}Tex);
+    TEXTURE2D(_Main{N}BlendMask);

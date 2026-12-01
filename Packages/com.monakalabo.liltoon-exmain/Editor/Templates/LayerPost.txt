@@ -1,0 +1,1 @@
+    lteApplyLayerUnlit(fd, lteCol{N}, _Main{N}TexBlendMode, _Main{N}EnableLighting);

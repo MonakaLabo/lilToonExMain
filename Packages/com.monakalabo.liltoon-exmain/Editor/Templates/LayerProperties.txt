@@ -1,0 +1,23 @@
+
+        //----------------------------------------------------------------------------------------------------------------------
+        // Main{N} (lilToonExMain)
+        [lilToggleLeft] _UseMain{N}Tex              ("Main Color {N}", Int) = 0
+        [lilHDR]        _Color{N}                   ("sColor", Color) = (1,1,1,1)
+                        _Main{N}Tex                 ("Texture", 2D) = "white" {}
+        [lilAngle]      _Main{N}TexAngle            ("sAngle", Float) = 0
+        [lilUVAnim]     _Main{N}Tex_ScrollRotate    ("sScrollRotates", Vector) = (0,0,0,0)
+        [lilEnum]       _Main{N}Tex_UVMode          ("UV Mode|UV0|UV1|UV2|UV3|MatCap", Int) = 0
+        [lilEnum]       _Main{N}Tex_Cull            ("sCullModes", Int) = 0
+        [lilDecalAnim]  _Main{N}TexDecalAnimation   ("sDecalAnimations", Vector) = (1,1,1,30)
+        [lilDecalSub]   _Main{N}TexDecalSubParam    ("sDecalSubParams", Vector) = (1,1,0,1)
+        [lilToggle]     _Main{N}TexIsDecal          ("sAsDecal", Int) = 0
+        [lilToggle]     _Main{N}TexIsLeftOnly       ("Left Only", Int) = 0
+        [lilToggle]     _Main{N}TexIsRightOnly      ("Right Only", Int) = 0
+        [lilToggle]     _Main{N}TexShouldCopy       ("Copy", Int) = 0
+        [lilToggle]     _Main{N}TexShouldFlipMirror ("Flip Mirror", Int) = 0
+        [lilToggle]     _Main{N}TexShouldFlipCopy   ("Flip Copy", Int) = 0
+        [lilToggle]     _Main{N}TexIsMSDF           ("sAsMSDF", Int) = 0
+        [NoScaleOffset] _Main{N}BlendMask           ("Mask", 2D) = "white" {}
+        [lilEnum]       _Main{N}TexBlendMode        ("sBlendModes", Int) = 0
+                        _Main{N}EnableLighting      ("sEnableLighting", Range(0, 1)) = 1
+        [lilFFFB]       _Main{N}DistanceFade        ("sDistanceFadeSettings", Vector) = (0.1,0.01,0,0)
