@@ -10,6 +10,7 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "MonakaLabo/lilToonExMain")
 OWNER, NAME = REPO.split("/")
@@ -57,9 +58,16 @@ def main(out_dir: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.json").write_text(json.dumps(listing, indent=2, ensure_ascii=False), encoding="utf-8")
     (out / "index.html").write_text(
-        "<!doctype html><meta charset=utf-8><title>MonakaLabo VPM</title>"
-        f"<p>VPM listing: <a href=\"index.json\">{LISTING_URL}</a></p>"
-        f"<p>Add it in ALCOM / VCC: Packages &rarr; Add Repository.</p>",
+        "<!doctype html><html lang=ja><meta charset=utf-8>"
+        "<meta name=viewport content=\"width=device-width, initial-scale=1\">"
+        "<title>lilToonExMain - VPM</title>"
+        "<style>body{font-family:system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;line-height:1.7}"
+        "a.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:.5rem;background:#3b6fd8;color:#fff;text-decoration:none;font-weight:600}"
+        "code{background:#eee;padding:.1rem .3rem;border-radius:.25rem}</style>"
+        "<h1>lilToonExMain</h1>"
+        f"<p><a class=btn href=\"vcc://vpm/addRepo?url={urllib.parse.quote(LISTING_URL, safe='')}\">VCC/ALCOMに追加</a></p>"
+        f"<p>開かない場合は、VCC/ALCOMの <b>Packages &rarr; Add Repository</b> に次のURLを入力してください。<br><code>{LISTING_URL}</code></p>"
+        f"<p><a href=\"https://github.com/{REPO}\">GitHub</a></p>",
         encoding="utf-8",
     )
 
