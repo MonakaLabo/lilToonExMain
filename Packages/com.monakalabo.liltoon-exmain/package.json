@@ -1,7 +1,7 @@
 {
   "name": "com.monakalabo.liltoon-exmain",
   "displayName": "lilToonExMain",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "unity": "2022.3",
   "description": "lilToon custom shader that adds Main Color 4th and later layers (default: 4th - 11th), each with its own texture, decal settings, mask and blend mode.",
   "author": {

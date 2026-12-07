@@ -124,7 +124,7 @@ namespace lilToon
     {
         private int count;
 
-        [MenuItem("Tools/lilToonExMain/Layer Generator")]
+        [MenuItem("Tools/MonakaLabo/lilToonExMain Layer Generator")]
         private static void Open()
         {
             var w = GetWindow<lilToonExMainLayerGeneratorWindow>("lilToonExMain");

@@ -30,7 +30,7 @@ Main Color 2nd と同じ設定項目を持ちます。
 
 ## 枠数を変える
 
-`Tools > lilToonExMain > Layer Generator` で枠数（1〜32）を変えて「Generate」を押します。
+`Tools > MonakaLabo > lilToonExMain Layer Generator` で枠数（1〜32）を変えて「Generate」を押します。
 
 - そのプロジェクト内のパッケージファイルを書き換えます。パッケージを更新・再インストールすると、配布時の枠数に戻ります。
 - 1枠ごとにテクスチャ2枚分（テクスチャとマスク）の読み込みが増えます。使っていない枠は処理を飛ばします。

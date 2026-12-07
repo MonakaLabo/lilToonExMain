@@ -1,7 +1,7 @@
 //----------------------------------------------------------------------------------------------------------------------
 // lilToonExMain - custom.hlsl
 // Adds "Main Color 4th" and later layers on top of lilToon's Main Color 2nd / 3rd.
-// The per-layer declarations live in lte_generated.hlsl (regenerate with Tools > lilToonExMain > Layer Generator).
+// The per-layer declarations live in lte_generated.hlsl (regenerate with Tools > MonakaLabo > lilToonExMain Layer Generator).
 //----------------------------------------------------------------------------------------------------------------------
 
 #include "lte_generated.hlsl"
