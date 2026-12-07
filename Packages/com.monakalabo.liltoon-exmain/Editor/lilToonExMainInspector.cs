@@ -204,7 +204,7 @@ namespace lilToon
             ltsmgem     = Shader.Find("Hidden/" + shaderName + "/MultiGem");
         }
 
-        [MenuItem("Assets/lilToonExMain/Convert material to lilToonExMain", false, 1100)]
+        [MenuItem("Assets/MonakaLabo/Convert material to lilToonExMain", false, 1100)]
         private static void ConvertMaterialMenu()
         {
             var inspector = new lilToonExMainInspector();
@@ -218,7 +218,7 @@ namespace lilToon
             }
         }
 
-        [MenuItem("Assets/lilToonExMain/Convert material to lilToonExMain", true)]
+        [MenuItem("Assets/MonakaLabo/Convert material to lilToonExMain", true)]
         private static bool ConvertMaterialMenuValidate()
         {
             foreach(var obj in Selection.objects) if(obj is Material) return true;
