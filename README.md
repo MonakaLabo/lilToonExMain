@@ -1,4 +1,4 @@
-# lilToonExMain(あらため)
+# lilToonExMain
 
 lilToonのカスタムシェーダです。MainColor 2nd/3rdと同等の機能を持つMainColor 4th以降のMainColorを追加します。初期状態では4th～11thの8つを追加します。[後述する方法](#枠数の変更)で枠数を変更することができます(青天井とまでは行きませんが……)。
 
