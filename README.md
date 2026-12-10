@@ -16,7 +16,7 @@ lilToonのカスタムシェーダーです。MainColor 2nd/3rdと同等の機�
 
 VCC/ALCOMを利用する一般的・推奨の方法です。
 
-1. [このページ](https://monakalabo.github.io/lilToonExMain/)の「VCC/ALCOMに追加」をクリックして、各コンパニオンソフトにリポジトリを追加してください。
+1. [このページ](https://monakalabo.github.io/Monaka/vpm/)の「VCC/ALCOMに追加」をクリックして、各コンパニオンソフトにリポジトリを追加してください。
 
    もしくは、各コンパニオンソフトの**Packages/Add Repository**で、次のURLを追加します：
 
