@@ -12,7 +12,7 @@
 #if defined(LTE_ENABLED)
     // Shared sampler for decals (clamped so the edges of a decal never bleed from the opposite side).
     // Using inline samplers keeps the sampler count constant no matter how many layers exist.
-    SAMPLER(lte_sampler_trilinear_clamp);
+    SAMPLER(lte_sampler_trilinear_clamp_aniso8);
 
     //------------------------------------------------------------------------------------------------------------------
     // One layer, before lighting. Mirrors lilGetMain2nd() (without dissolve / AudioLink / alpha mode).
@@ -56,7 +56,7 @@
         if(isDecal && decalAnimation.x * decalAnimation.y > 1.0) uvSamp = lilCalcAtlasAnimation(uvDecal, decalAnimation, decalSubParam);
 
         float4 texCol;
-        if(isDecal) texCol = LIL_SAMPLE_2D(tex, lte_sampler_trilinear_clamp, uvSamp);
+        if(isDecal) texCol = LIL_SAMPLE_2D(tex, lte_sampler_trilinear_clamp_aniso8, uvSamp);
         else        texCol = LIL_SAMPLE_2D(tex, lil_sampler_trilinear_repeat, uvSamp);
         if(isMSDF)  texCol = float4(1.0, 1.0, 1.0, lilMSDF(texCol.rgb));
         if(isDecal) texCol.a *= lilIsIn0to1(uvDecal, saturate(fd.nv - 0.05));
